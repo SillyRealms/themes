@@ -1,0 +1,10 @@
+{
+  "id": "dracula",
+  "name": {
+    "zh-CN": "Dracula",
+    "en": "Dracula",
+    "ja": "Dracula"
+  },
+  "version": "1.0.0",
+  "author": "SillyRealms"
+}

@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "palettes": {
+    "tokyo-night": {
+      "source": "https://github.com/folke/tokyonight.nvim/tree/590951094a8f0b422b17c45788500fd719de86aa",
+      "license": "Apache-2.0"
+    },
+    "dracula": {
+      "source": "https://github.com/dracula/dracula-theme/tree/f7dd2bb6a8a35637a398e8a8a3a0bab5174aa18d",
+      "license": "MIT"
+    },
+    "gruvbox": {
+      "source": "https://github.com/ellisonleao/gruvbox.nvim/tree/48262cda6a8a921b159c8ec3e21b48ccd870b7b2",
+      "license": "MIT"
+    },
+    "catppuccin": {
+      "source": "https://github.com/catppuccin/palette/tree/07d02aa110ef9eb7e7427afca5c73ba9cf7f8ebd",
+      "license": "MIT"
+    },
+    "nord": {
+      "source": "https://github.com/nordtheme/nord/tree/1cef71605416a222e57225b544540ce0fcec18d4",
+      "license": "MIT"
+    },
+    "rose-pine": {
+      "source": "https://github.com/rose-pine/rose-pine-palette/tree/92af52b465ab6e47437aca223c9b8d3009a2023b",
+      "license": "MIT"
+    },
+    "everforest": {
+      "source": "https://github.com/sainnhe/everforest/tree/755cfac99d7390ca5c23de120a5145267e73f496",
+      "license": "MIT"
+    },
+    "kanagawa": {
+      "source": "https://github.com/rebelot/kanagawa.nvim/tree/bb85e4bfc8d89b0e62c8fa53ccdd13d12e2f77b3",
+      "license": "MIT"
+    },
+    "solarized": {
+      "source": "https://github.com/altercation/solarized/tree/62f656a02f93c5190a8753159e34b385588d5ff3",
+      "license": "MIT"
+    }
+  },
+  "themes": [
+    {
+      "id": "tokyo-night",
+      "palette": "tokyo-night",
+      "tags": [
+        "midnight",
+        "neon"
+      ]
+    },
+    {
+      "id": "dracula",
+      "palette": "dracula",
+      "tags": [
+        "purple",
+        "pink"
+      ]
+    },
+    {
+      "id": "gruvbox-dark",
+      "palette": "gruvbox",
+      "tags": [
+        "retro",
+        "amber"
+      ]
+    },
+    {
+      "id": "catppuccin-mocha",
+      "palette": "catppuccin",
+      "tags": [
+        "pastel",
+        "mauve"
+      ]
+    },
+    {
+      "id": "nord",
+      "palette": "nord",
+      "tags": [
+        "arctic",
+        "frost"
+      ]
+    },
+    {
+      "id": "rose-pine",
+      "palette": "rose-pine",
+      "tags": [
+        "rose",
+        "twilight"
+      ]
+    },
+    {
+      "id": "everforest-dark",
+      "palette": "everforest",
+      "tags": [
+        "forest",
+        "moss"
+      ]
+    },
+    {
+      "id": "kanagawa-wave",
+      "palette": "kanagawa",
+      "tags": [
+        "ink",
+        "ocean"
+      ]
+    },
+    {
+      "id": "tokyo-night-day",
+      "palette": "tokyo-night",
+      "tags": [
+        "blue",
+        "daylight"
+      ]
+    },
+    {
+      "id": "gruvbox-light",
+      "palette": "gruvbox",
+      "tags": [
+        "retro",
+        "parchment"
+      ]
+    },
+    {
+      "id": "catppuccin-latte",
+      "palette": "catppuccin",
+      "tags": [
+        "pastel",
+        "lavender"
+      ]
+    },
+    {
+      "id": "rose-pine-dawn",
+      "palette": "rose-pine",
+      "tags": [
+        "rose",
+        "linen"
+      ]
+    },
+    {
+      "id": "everforest-light",
+      "palette": "everforest",
+      "tags": [
+        "forest",
+        "sage"
+      ]
+    },
+    {
+      "id": "solarized-light",
+      "palette": "solarized",
+      "tags": [
+        "teal",
+        "paper"
+      ]
+    }
+  ]
+}

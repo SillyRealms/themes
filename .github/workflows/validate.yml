@@ -1,0 +1,44 @@
+name: Check theme collection
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.2
+      - name: Check gallery and package the full collection
+        run: |
+          node tools/generate-readme.mjs --check
+          node tools/build.mjs
+          (cd dist && sha256sum -c SHA256SUMS)
+      - uses: actions/checkout@v4
+        with:
+          repository: SillyRealms/SillyRealms
+          ref: a51208cadbb06777d9516e0419b3fdeae536c513
+          path: sr
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.1
+      - name: Build the pinned SR validator and test each package
+        run: |
+          (cd sr && pnpm install --frozen-lockfile && pnpm build)
+          node tools/validate.mjs sr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: themes
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

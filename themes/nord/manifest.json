@@ -1,0 +1,10 @@
+{
+  "id": "nord",
+  "name": {
+    "zh-CN": "Nord",
+    "en": "Nord",
+    "ja": "Nord"
+  },
+  "version": "1.0.0",
+  "author": "SillyRealms"
+}

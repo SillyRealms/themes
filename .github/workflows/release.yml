@@ -1,0 +1,32 @@
+name: Publish theme collection
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ./.github/workflows/validate.yml
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: themes
+          path: dist
+      - name: Verify version and publish all assets together
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c SHA256SUMS)
+          test "$GITHUB_REF_NAME" = "v$(jq -r .version dist/themes.json)"
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --latest \
+            --title "SillyRealms Themes $GITHUB_REF_NAME" --notes-file RELEASE.md

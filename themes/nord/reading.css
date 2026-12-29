@@ -1,0 +1,21 @@
+.sr-markdown {
+  color: var(--reading-text);
+  line-height: 1.8;
+}
+.sr-markdown[data-md-role="user"] {
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: .85em;
+}
+h1, h2, h3, strong, a { color: var(--accent); }
+blockquote {
+  border-inline-start: 2px solid var(--accent);
+  color: var(--reading-muted);
+  padding-inline-start: 1em;
+}
+code {
+  color: var(--accent);
+  background-color: var(--reading-surface);
+}
+@media (prefers-color-scheme: dark) {
+  q, [data-md-part="quote-mark"], [data-md-part="quote-text"] { color: #a6c08f; }
+}
