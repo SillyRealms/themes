@@ -12,10 +12,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.23.2
       - name: Check gallery and package the full collection
@@ -23,22 +23,30 @@ jobs:
           node tools/generate-readme.mjs --check
           node tools/build.mjs
           (cd dist && sha256sum -c SHA256SUMS)
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: SillyRealms/SillyRealms
           ref: a51208cadbb06777d9516e0419b3fdeae536c513
           path: sr
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10.12.1
       - name: Build the pinned SR validator and test each package
         run: |
           (cd sr && pnpm install --frozen-lockfile && pnpm build)
           node tools/validate.mjs sr
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: themes
           path: dist/
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: themes
+          path: verified
+      - name: Compare downloaded artifacts to the validated files
+        if: github.ref == 'refs/heads/main'
+        run: diff -qr dist verified
